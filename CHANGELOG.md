@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.1
+
+### Sites are back
+- TikTok, Bluesky, Pinterest, Substack, LinkedIn and Facebook are supported again.
+- LinkedIn: the home feed is hidden again; the Premium upsell no longer leaves an empty card behind.
+- Substack: hiding the feed or Explore now keeps your Subscriptions list and the composer; Hide Related no longer hides the note you opened.
+- Facebook: Hide Games no longer hides the whole top bar; Reels' previous/next buttons are hidden again.
+- Bluesky: Hide Feed now hides Discover and the other custom feeds and keeps Following, instead of the whole app; Hide Trending works again.
+- Pause now also applies to TikTok's and Facebook's page filters.
+
+### New options
+- LinkedIn: Hide Games.
+- Substack: Hide Recommended.
+- Bluesky: Hide Suggested Accounts.
+- Facebook: Hide Stories, Hide Meta AI; Hide Marketplace also hides its menu links.
+- TikTok: Hide Log In Button (it used to be hidden with no way to show it).
+
+### Instagram
+- Hide Following Feed hides only the posts — Stories stay. It also hides the loading spinner left behind.
+
+### Popup and settings
+- A new look, with switches for on/off options.
+- Turning an option on or off no longer scrolls the list back to the top.
+
 ## 0.3.0
 
 ### X / Twitter
