@@ -27,12 +27,12 @@ attribute, stripping the `sync:` prefix. SCSS then gates on that attribute:
 :root:not([sift-paused="true"])[youtube-hide-explore="true"] { ... }
 ```
 
-Supporting attributes: `AddPath()` → `page-path`, `AddParams()` → `page-params`,
+Supporting attributes: `AddPath()` → `page-path`,
 `sift-paused` → set whenever Sift is off on the site, `sift-ready` → set once Config() has
 read storage.
 
 `sift-paused` is the single "Sift is off here" attribute: both Pause and the per-site disable
-set it, so the 13 SCSS files gate on one thing. `sift-disabled` is set alongside it for the
+set it, so every SCSS file gates on one thing. `sift-disabled` is set alongside it for the
 popup and badge, and nothing in CSS reads it.
 
 JS effects must call `IsActive()` first — redirects, clicks and scroll blockers have no CSS

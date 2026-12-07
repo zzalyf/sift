@@ -18,7 +18,7 @@ A Firefox browser extension (forked from [Feedless](https://github.com/ZMensRain
 
 - Hide "For You" / algorithmic feeds independently from "Following" feeds
 - Hide explore/discovery feeds while keeping search functional
-- Hide shortform content (Reels, Shorts, TikToks)
+- Hide shortform content (Reels, Shorts)
 - Hide sidebar clutter (Grok, trending, who to follow, recommendations, etc.)
 - Site-aware popup: click the extension icon on any supported site to see only that site's settings
 - Turn Sift off per site, without losing that site's settings
@@ -36,13 +36,7 @@ A Firefox browser extension (forked from [Feedless](https://github.com/ZMensRain
     shelves — all in the feed only, so anything you open on purpose still works
 - Twitter/X
 - Instagram
-- TikTok
 - Reddit (new and old.reddit.com)
-- LinkedIn
-- Facebook
-- Bluesky
-- Pinterest
-- Substack
 - **Twitch** (www.twitch.tv + m.twitch.tv)
   - Redirects home to Following on desktop and mobile
   - Hides Live Channels, Recommended Categories, Viewers Also Watch sidebar sections

@@ -184,3 +184,8 @@
     display: none;
   }
 }
+
+// The row of topic chips above the home feed
+:root:not([sift-paused="true"])[youtube-hide-topic-chips="true"][page-path="/"] ytm-feed-filter-chip-bar-renderer {
+  display: none;
+}

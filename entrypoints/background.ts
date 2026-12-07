@@ -15,7 +15,6 @@ const hostnameAliases: Record<string, string> = {
   "twitter.com": "www.twitter.com",
   "m.twitch.tv": "www.twitch.tv",
   "m.youtube.com": "www.youtube.com",
-  "pinterest.com": "www.pinterest.com",
   "old.reddit.com": "www.reddit.com",
 };
 
@@ -64,7 +63,11 @@ export default defineBackground(() => {
       browser.action.setBadgeBackgroundColor({ color: "#585b70", tabId });
       return;
     }
-    if (pausedVal === "true") {
+    // "true", or a timestamp to resume at (Pause for 10m)
+    const paused =
+      pausedVal === "true" ||
+      (!!pausedVal && pausedVal !== "false" && Date.now() < parseInt(pausedVal));
+    if (paused) {
       browser.action.setBadgeText({ text: "⏸", tabId });
       browser.action.setBadgeBackgroundColor({ color: "#585b70", tabId });
       return;

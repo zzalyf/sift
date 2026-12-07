@@ -23,15 +23,22 @@ function update(key: string, value: string) {
 	hideElements();
 }
 
+// Section headings per language: English, and Portuguese as Twitch shows it in pt-PT.
+const LIVE_HEADINGS = ["live channels", "recommended categories", "canais em direto", "categorias recomendadas"];
+const VIEWERS_ALSO_WATCH = ["viewers also", "também assistem"];
+
 // Mark .side-nav-section elements with data-sift-hide so CSS can hide them with !important.
 // JS inline styles lose to Twitch's display:flex !important, so we mark + hide via CSS instead.
 function markSidebarSections() {
 	document.querySelectorAll<HTMLElement>(".side-nav-section").forEach(section => {
-		const text = section.querySelector("h2,h3,h4")?.textContent?.trim().toLowerCase() ?? "";
+		const text = (section.querySelector("h2,h3,h4")?.textContent ?? section.getAttribute("aria-label") ?? "")
+			.trim()
+			.toLowerCase();
+		// Headings are translated. Where Twitch tags the cards (logged-out home), go by that instead.
 		const hideLive = hideLiveChannels !== "false" &&
-			(text === "live channels" || text === "recommended categories");
+			(LIVE_HEADINGS.includes(text) || !!section.querySelector("[data-a-target='recommended-channel']"));
 		const hideViewers = hideViewersAlsoWatch !== "false" &&
-			text.includes("viewers also");
+			VIEWERS_ALSO_WATCH.some((phrase) => text.includes(phrase));
 		if (hideLive || hideViewers) {
 			section.setAttribute("data-sift-hide", "true");
 		} else {
@@ -86,7 +93,7 @@ function hideElements() {
 	if (hideAdFree !== "false") {
 		// data-a-target pattern for the ad-free upsell button
 		document.querySelectorAll<HTMLElement>("[data-a-target*='ad-free'], [data-test-selector*='ad-free']").forEach(el => {
-			el.style.display = "none";
+			el.setAttribute("data-sift-hide", "true");
 		});
 	}
 }
@@ -94,9 +101,6 @@ function hideElements() {
 function clearMarks() {
 	if (!document.querySelector("[data-sift-hide]")) return;
 	document.querySelectorAll<HTMLElement>("[data-sift-hide]").forEach(el => el.removeAttribute("data-sift-hide"));
-	document
-		.querySelectorAll<HTMLElement>("[data-a-target*='ad-free'], [data-test-selector*='ad-free']")
-		.forEach(el => el.style.removeProperty("display"));
 }
 
 function unfeeder() {

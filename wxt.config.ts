@@ -10,9 +10,10 @@ export default defineConfig({
     baseIconPath: "./public/icon.svg",
     developmentIndicator: "overlay",
   },
-  manifest: {
+  manifest: ({ browser }) => ({
     name: "Sift",
-    browser_specific_settings: {
+    // Gecko-only; Chrome flags the unknown key, and the Web Store shows the warning.
+    browser_specific_settings: browser !== "firefox" ? undefined : {
       gecko: {
         id: "{08db9950-75b9-4264-a900-8ce20131614f}",
         // Two floors apply. :has(), which every stylesheet here depends on, needs 121 — below
@@ -31,7 +32,7 @@ export default defineConfig({
       },
     },
     permissions: ["storage", "tabs"],
-  },
+  }),
   vite: () => {
     return {
       plugins: [tailwindcss()],

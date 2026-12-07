@@ -2,6 +2,7 @@ import "./instagram.scss";
 
 let shortform = "show";
 let hideForYou: string | null = null;
+let hideSuggestedPosts = "true";
 
 export default defineContentScript({
   matches: ["*://*.instagram.com/*"],
@@ -28,6 +29,28 @@ function onUpdate(key: string, value: string) {
     hideForYou = value;
     redirectToFollowing();
   }
+  if (key === "sync:instagram-hide-suggested-posts") {
+    hideSuggestedPosts = value;
+    markSuggestedPosts();
+  }
+}
+
+// A suggested post is one from an account you do not follow, so its header carries a Follow
+// button. Instagram gives that button no attribute of its own — only its text, which is
+// translated, hence the list (English, Portuguese/Spanish).
+const FOLLOW_LABELS = ["Follow", "Seguir"];
+
+function markSuggestedPosts() {
+  const on = IsActive() && hideSuggestedPosts === "true";
+  document.querySelectorAll<HTMLElement>("main article").forEach((article) => {
+    const suggested =
+      on &&
+      [...article.querySelectorAll("[role='button']")].some((button) =>
+        FOLLOW_LABELS.includes(button.textContent?.trim() ?? "")
+      );
+    if (suggested) article.setAttribute("data-sift-hide", "true");
+    else if (article.hasAttribute("data-sift-hide")) article.removeAttribute("data-sift-hide");
+  });
 }
 
 function redirectToFollowing() {
@@ -44,4 +67,5 @@ function redirectToFollowing() {
 function unfeeder() {
   AddPath();
   redirectToFollowing();
+  markSuggestedPosts();
 }

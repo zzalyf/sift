@@ -26,7 +26,8 @@
   ytmusic-section-list-renderer[page-type="MUSIC_PAGE_TYPE_TRACK_RELATED"] {
     display: none;
   }
-  tp-yt-paper-tab:nth-child(4) {
+  // Related is the last tab; by position it was 4th until Comments was added before it
+  tp-yt-paper-tab:last-of-type {
     display: none !important;
   }
 }
@@ -57,7 +58,7 @@
 }
 
 // hides the "Sign in" button in the sidebar
-ytmusic-guide-signin-promo-renderer {
+:root:not([sift-paused="true"])[youtube_music-hide-upsells="true"] ytmusic-guide-signin-promo-renderer {
   display: none !important;
 }
 
@@ -67,7 +68,19 @@ ytmusic-guide-signin-promo-renderer {
   display: none !important;
 }
 
-// hide the premium button in the sidebar
-ytmusic-guide-entry-renderer:last-child {
+// hide the premium button in the sidebar. Only in the first section: the library section
+// below has a last child of its own (Episodes for Later), and :last-child alone hid it too.
+:root:not([sift-paused="true"])[youtube_music-hide-upsells="true"]
+  ytmusic-guide-section-renderer:first-of-type ytmusic-guide-entry-renderer:last-child {
   display: none !important;
+}
+
+// Comments on song pages. The tab has no attribute of its own; with all four tabs present
+// (Up next, Lyrics, Comments, Related) it is the third, and the position check stops this
+// from hitting another tab when the set differs.
+:root:not([sift-paused="true"])[youtube_music-hide-comments="true"] {
+  tp-yt-paper-tab:nth-of-type(3):nth-last-of-type(2),
+  ytmusic-comments {
+    display: none !important;
+  }
 }

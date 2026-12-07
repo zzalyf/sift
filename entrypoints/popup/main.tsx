@@ -22,7 +22,6 @@ function App() {
     "twitter.com": "www.twitter.com",
     "m.twitch.tv": "www.twitch.tv",
     "m.youtube.com": "www.youtube.com",
-    "pinterest.com": "www.pinterest.com",
     "old.reddit.com": "www.reddit.com",
   };
 

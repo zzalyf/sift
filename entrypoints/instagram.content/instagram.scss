@@ -15,8 +15,23 @@ section:has(> main) {
   }
 }
 
-:root[page-path="/"][instagram-hide-for-you-feed="true"] {
+:root:not([sift-paused="true"])[page-path="/"][instagram-hide-for-you-feed="true"] {
   main:has([role="tablist"] > :first-child [role="tab"][aria-selected="true"]) article {
+    display: none;
+  }
+}
+
+/* "Suggested for you" accounts in the home sidebar; its See all link goes to /explore/people/ */
+:root:not([sift-paused="true"])[instagram-hide-suggested-accounts="true"]
+  div:has(> div > a[href="/explore/people/"]) {
+  display: none;
+}
+
+/* suggested posts, marked by markSuggestedPosts() in index.ts, and the "Suggested posts"
+   heading, which follows the "You're all caught up" block (it links to ?variant=past_posts) */
+:root:not([sift-paused="true"])[instagram-hide-suggested-posts="true"] {
+  main article[data-sift-hide="true"],
+  div:has(a[href="/?variant=past_posts"]) + div:has(h3) {
     display: none;
   }
 }
@@ -30,16 +45,17 @@ section:has(> main) {
   [role="main"] > *:has(input) > *:has(input) > *:not(:has(input)):not(input) { display: none; }
 }
 
-/* explore sidebar button */
+/* explore sidebar button; exact href, since the footer links to /explore/locations/ */
 :root:not([sift-paused="true"])[instagram-hide-explore-button="true"]
-  div:has(> span):has(a[href*="explore"]) {
+  div:has(> span):has(a[href="/explore/"]) {
   display: none;
 }
 
-:root:not([sift-paused="true"])[instagram-shortform="hidden"],
+:root:not([sift-paused="true"])[instagram-shortform="hide"],
 :root:not([sift-paused="true"])[instagram-shortform="block"] {
   // hide reels in sidebar
-  div:has(> span):has(a[href*="reels"]) {
+  // exact href: each reel's author links to /<user>/reels/
+  div:has(> span):has(a[href="/reels/"]) {
     display: none;
   }
   *[role="toolbar"] {

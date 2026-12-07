@@ -7,6 +7,7 @@ let hidePlayables = "true";
 let hideTopicShelves = "true";
 let hideLive = "true";
 let hideMixes = "true";
+let collapseSidebar = "true";
 
 export default defineContentScript({
   matches: ["*://www.youtube.com/*"],
@@ -37,6 +38,7 @@ function onUpdate(key: string, value: string) {
   if (key === "sync:youtube-hide-topic-shelves") hideTopicShelves = value;
   if (key === "sync:youtube-hide-live") hideLive = value;
   if (key === "sync:youtube-hide-mixes") hideMixes = value;
+  if (key === "sync:youtube-collapse-sidebar") collapseSidebar = value;
 }
 
 // A feed cell keeps its contents inside a shadow root, where :has() cannot reach, so hiding the
@@ -105,6 +107,7 @@ function unfeeder() {
   const menuButtonButton = document.querySelector("#guide-button #button");
 
   if (
+    collapseSidebar === "true" &&
     menuButton &&
     menuButtonButton &&
     menuButtonButton.getAttribute("aria-pressed") == "true" &&

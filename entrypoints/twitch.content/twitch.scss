@@ -69,3 +69,26 @@
 		display: none !important;
 	}
 }
+
+// Header upsells. The Go Ad-Free button has no attribute of its own, only its icon (a battery
+// with a bolt), which is the same in every language.
+:root:not([sift-paused="true"])[twitch-hide-ad-free="true"] {
+	nav button:has(path[d^="M2 19V5h17v3h3v8h-3v3H2Z"]),
+	[data-a-target="prime-offers-icon"],
+	[data-a-target="top-nav-get-bits-button"] {
+		display: none !important;
+	}
+}
+
+// Browse: the category grid and its Live Channels tab, and the Browse link that leads there
+:root:not([sift-paused="true"])[twitch-hide-browse="true"] {
+	[data-a-target="browse-link"] {
+		display: none !important;
+	}
+	&[page-path="/directory/"],
+	&[page-path="/directory/all/"] {
+		#browse-root-main-content {
+			display: none !important;
+		}
+	}
+}

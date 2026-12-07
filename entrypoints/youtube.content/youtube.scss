@@ -244,3 +244,15 @@ html:has(yt-page-navigation-progress:not([hidden=""])) {
 // list beside a video: both keep the live badge inside a shadow root, out of :has()'s reach.
 // ytd-thumbnail[is-live-video] and .ytBadgeShapeLive are the same in every locale, unlike the
 // badge's "LIVE" text.
+
+// The row of topic chips above the home feed ("Gaming", "Music", …)
+:root:not([sift-paused="true"])[youtube-hide-topic-chips="true"][page-path="/"] ytd-feed-filter-chip-bar-renderer {
+	display: none;
+}
+
+:root:not([sift-paused="true"])[youtube-hide-shopping="true"] {
+	#shopping-timely-shelf,
+	ytd-merch-shelf-renderer {
+		display: none;
+	}
+}

@@ -17,7 +17,7 @@ async function fromStorage(config: PlatformConfiguration, onUpdate?: (key: strin
 		update(key.Key, value ?? key.Values[0]);
 		onUpdate?.(key.Key, value ?? key.Values[0]);
 		return storage.watch<string>(key.Key, (v) => {
-			const value = v ?? "true";
+			const value = v ?? key.Values[0];
 			onUpdate?.(key.Key, value);
 			update(key.Key, value);
 		});
@@ -278,19 +278,9 @@ const feedDescriptions: Record<string, string> = {
 	"for-you": "Hides the algorithmic For You feed",
 	"who-to-follow": "Hides user follow suggestions",
 	"whats-new": "Hides the What's New panel",
-	"live": "Hides live content",
-	"following": "Hides the Following feed",
-	"search": "Hides content on the Search page",
-	"games": "Hides gaming sections",
-	"marketplace": "Hides the Marketplace feed",
-	"videos": "Hides the Videos/Watch section",
 	"popular-communities": "Hides popular community suggestions",
 	"news": "Hides the News page feed",
 	"related-posts": "Hides related posts in the sidebar",
-	"new-bestsellers": "Hides the New Bestsellers section",
-	"you-may-know": "Hides 'People you may know' suggestions",
-	"related-pins": "Hides related pins on pin pages",
-	"board": "Hides board idea suggestions",
 };
 
 function shortFormKeys(platform: string, description?: string): ConfigurationKey[] {
@@ -366,40 +356,26 @@ export const ConfigurationShape: Record<string, PlatformConfiguration> = {
 		booleanKey("sync:youtube-hide-topic-shelves", "Hide Topic Shelves", true, "Hides \"Explore more topics\" chip shelves in the feed"),
 		booleanKey("sync:youtube-hide-live", "Hide Live Streams", true, "Hides live streams in the home feed and in suggested videos"),
 		booleanKey("sync:youtube-hide-mixes", "Hide Mixes", true, "Hides auto-generated Mix and radio playlists in the feed"),
-	]),
-	"www.linkedin.com": platformConfig("linkedin", "LinkedIn", [
-		...feedKeys("linkedin"),
-		booleanKey("sync:linkedin-hide-premium-upsells", "Hide Premium Upsells", true, "Hides Premium subscription prompts throughout the site"),
-		booleanKey("sync:linkedin-hide-add-to-your-feed", "Hide Add to Your Feed", true, "Hides the 'Add to your feed' suggestions section"),
+		booleanKey("sync:youtube-hide-topic-chips", "Hide Topic Chips", true, "Hides the row of topic chips above the home feed"),
+		booleanKey("sync:youtube-hide-shopping", "Hide Shopping", true, "Hides merch and shopping shelves under videos"),
+		booleanKey("sync:youtube-collapse-sidebar", "Collapse Sidebar", true, "Closes the left sidebar when the page loads"),
 	]),
 	"www.reddit.com": platformConfig("reddit", "Reddit", feedKeys("reddit", ["explore", "related-posts", "popular-communities", "news"])),
-	"www.tiktok.com": platformConfig("tiktok", "TikTok", [
-		...shortFormKeys("tiktok", "Controls visibility of short video content"),
-		...feedKeys("tiktok", ["explore", "live", "following", "search"]),
-	]),
-	"www.facebook.com": platformConfig("facebook", "Facebook", [
-		...feedKeys("facebook", ["games", "marketplace", "videos"]),
-		...shortFormKeys("facebook", "Controls visibility of Reels"),
-	]),
 	"www.instagram.com": platformConfig("instagram", "Instagram", [
 		booleanKey("sync:instagram-hide-feed", "Hide Following Feed", false, "Hides posts from accounts you follow on the home page"),
 		booleanKey("sync:instagram-hide-for-you-feed", "Hide For You Feed", true, "Hides the algorithmic For You tab on the home page"),
 		...feedKeys("instagram", ["explore", "more-from"]).slice(1),
 		booleanKey("sync:instagram-hide-explore-button", "Hide Explore Button", true, "Hides the Explore/magnifier button in the sidebar"),
+		booleanKey("sync:instagram-hide-suggested-accounts", "Hide Suggested Accounts", true, "Hides the Suggested for you accounts beside the home feed"),
+		booleanKey("sync:instagram-hide-suggested-posts", "Hide Suggested Posts", true, "Hides posts from accounts you do not follow in the home feed"),
 		...shortFormKeys("instagram", "Controls visibility of Reels"),
 	]),
 	"music.youtube.com": platformConfig("youtube_music", "YouTube Music", [
 		...feedKeys("youtube_music", ["explore"]),
 		booleanKey("sync:youtube_music-hide-related", "Hide Related", true, "Hides related tracks panel on song pages"),
-	]),
-	"www.pinterest.com": platformConfig("pinterest", "Pinterest", feedKeys("pinterest", ["explore", "search", "related-pins", "board"])),
-	"bsky.app": platformConfig("bsky", "Bluesky", [
-		...feedKeys("bsky", ["explore"]),
-		booleanKey("sync:bsky-hide-trending", "Hide Trending", true, "Hides trending topic links in the sidebar"),
-	]),
-	"substack.com": platformConfig("substack", "Substack", [
-		...feedKeys("substack", ["explore", "up-next", "new-bestsellers", "you-may-know"]),
-		booleanKey("sync:substack-hide-related", "Hide Related", true, "Hides related posts on note pages"),
+		booleanKey("sync:youtube_music-hide-comments", "Hide Comments", true, "Hides the Comments tab on song pages"),
+		booleanKey("sync:youtube_music-hide-upsells", "Hide Upsells", true, "Hides the Premium button and the Sign in prompt in the sidebar"),
+		booleanKey("sync:youtube_music-collapse-sidebar", "Collapse Sidebar", true, "Closes the left sidebar when the page loads"),
 	]),
 	"www.twitter.com": platformConfig("twitter", "Twitter/X", [
 		booleanKey("sync:twitter-hide-feed", "Hide Following Feed", false, "Hides posts in the Following tab"),
@@ -408,11 +384,13 @@ export const ConfigurationShape: Record<string, PlatformConfiguration> = {
 		booleanKey("sync:twitter-hide-grok", "Hide Grok", true, "Hides the Grok AI button in the sidebar"),
 		booleanKey("sync:twitter-hide-live", "Hide Live On X", true, "Hides the Live on X broadcasts and Spaces module in the sidebar"),
 		booleanKey("sync:twitter-hide-creator-studio", "Hide Creator Studio", true, "Hides Creator Studio links in the sidebar"),
+		booleanKey("sync:twitter-hide-topic-timelines", "Hide Topic Timelines", true, "Hides the topic tabs (NFL, NBA…) beside For You and Following"),
 	]),
 	"www.twitch.tv": platformConfig("twitch", "Twitch", [
 		booleanKey("sync:twitch-hide-live-channels", "Hide Live Channels", true, "Hides the Live Channels discovery section; redirects home to Following on desktop and mobile"),
 		booleanKey("sync:twitch-hide-viewers-also-watch", "Hide Viewers Also Watch", true, "Hides channel recommendations on stream pages"),
 		booleanKey("sync:twitch-hide-open-app", "Hide Open App Prompt", true, "Hides the Open App button and bottom sheet on mobile"),
-		booleanKey("sync:twitch-hide-ad-free", "Hide Go Ad-Free Button", true, "Hides the 'Go Ad-Free for Free' upsell button in the header"),
+		booleanKey("sync:twitch-hide-ad-free", "Hide Upsells", true, "Hides the Go Ad-Free, Prime offers and Bits buttons in the header"),
+		booleanKey("sync:twitch-hide-browse", "Hide Browse Page", true, "Hides the Browse page: categories and live channels"),
 	]),
 };

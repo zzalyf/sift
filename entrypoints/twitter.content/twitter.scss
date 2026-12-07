@@ -2,6 +2,10 @@
 	[href="/i/grok"] {
 		display: none;
 	}
+	// new web app (Dec 2026): the floating Grok launcher in the bottom-right dock
+	[data-slot="xds-dock-window"]:has([data-icon="icon-logo-grok"]) {
+		display: none;
+	}
 }
 
 :root:not([sift-paused="true"])[twitter-hide-creator-studio="true"] {
@@ -19,11 +23,18 @@
 	*:has([data-testid*="news_sidebar_article"]):not(:has(input)) {
 		display: none;
 	}
+	// new web app (Dec 2026): news stories link to /i/trending/<id>
+	aside section:has(a[href^="/i/trending"]),
+	&[page-path="/explore/"] main li:has(a[href^="/i/trending"]) {
+		display: none;
+	}
 }
 
 :root:not([sift-paused="true"])[twitter-hide-premium="true"] {
-	// hides the "Premium" aside on the right sidebar
-	div:has(> aside [href="/i/premium_sign_up"]) {
+	// hides the "Premium" aside on the right sidebar. In the new web app <aside> is the whole
+	// sidebar, so without the :not() this hid the search box and every other module with it.
+	div:has(> aside [href="/i/premium_sign_up"]):not(:has([role="search"])),
+	aside section:has(a[href="/i/premium_sign_up"]) {
 		display: none;
 	}
 	// hides the "Premium" button on the left sidebar
@@ -61,8 +72,20 @@
 			visibility: hidden;
 		}
 	}
-	div:has(> [href*="/explore/tabs/trending"]) {
+	// in the new web app the tab is a direct child of the tablist, which this would hide whole
+	div:not([role="tablist"]):has(> [href*="/explore/tabs/trending"]),
+	[role="tablist"] > [href*="/explore/tabs/trending"] {
 		display: none;
+	}
+
+	// new web app (Dec 2026): a trend is a row linking to /search
+	aside section:has([data-href^="/search"]),
+	&[page-path="/explore/"] main li:has(> [data-href^="/search"]) {
+		display: none;
+	}
+	&[page-path*="trending"] main section {
+		opacity: 0;
+		visibility: hidden;
 	}
 }
 
@@ -127,6 +150,15 @@
 	[href*="/i/connect_people"] {
 		display: none;
 	}
+
+	// new web app (Dec 2026)
+	aside section:has([data-who-to-follow]) {
+		display: none;
+	}
+	// on Explore the module has no marker; its rows link to a profile, not a post or a search
+	&[page-path="/explore/"] main li:has(> div > [role="link"][data-href]:not([data-href*="/status/"]):not([data-href^="/search"]):not([data-href^="/i/"])) {
+		display: none;
+	}
 }
 
 // hide following feed
@@ -149,6 +181,11 @@
 			visibility: hidden;
 		}
 	}
+	// new web app (Dec 2026): tabs are buttons tagged with the timeline they show
+	&:has([data-pinned-timeline="following"][aria-selected="true"]) main section {
+		opacity: 0;
+		visibility: hidden;
+	}
 }
 // hide for you feed
 :root:not([sift-paused="true"])[twitter-hide-for-you-feed="true"][page-path="/home/"] {
@@ -161,6 +198,14 @@
 	[role="tablist"] > [href="/home"],
 	[role="tablist"] > a[href="/home"] {
 		display: none;
+	}
+	// new web app (Dec 2026): tabs are buttons tagged with the timeline they show
+	[role="tablist"] [data-pinned-timeline="for-you"] {
+		display: none;
+	}
+	&:has([data-pinned-timeline="for-you"][aria-selected="true"]) main section {
+		opacity: 0;
+		visibility: hidden;
 	}
 	// hide feed content when For you tab is active (desktop + mobile)
 	&:has([role="tab"][href="/home"][aria-selected="true"]),
@@ -182,10 +227,36 @@
 		opacity: 0 !important;
 		visibility: hidden !important;
 	}
+	// new web app (Dec 2026)
+	[role="tablist"]:has(> [href*="/explore/tabs/"]) {
+		display: none;
+	}
+	main section {
+		opacity: 0 !important;
+		visibility: hidden !important;
+	}
+}
+
+// new web app (Dec 2026): the Live on X module links to /i/broadcasts, so it needs no JS
+:root:not([sift-paused="true"])[twitter-hide-live="true"] aside section:has(a[href^="/i/broadcasts"], a[href^="/i/spaces"]) {
+	display: none;
 }
 
 // The Live on X module, marked by markLiveModule() in index.ts — X gives it no stable
 // selector of its own.
 :root:not([sift-paused="true"])[twitter-hide-live="true"] [data-sift-hide="true"] {
 	display: none !important;
+}
+
+// Topic timelines (NFL, NBA, …) beside For You and Following: the two built-in tabs carry
+// data-pinned-timeline, topic tabs do not. The button after the tablist is "Manage timelines".
+:root:not([sift-paused="true"])[twitter-hide-topic-timelines="true"][page-path="/home/"] {
+	main [role="tablist"] [role="tab"]:not([data-pinned-timeline]),
+	main [role="tablist"] + button {
+		display: none;
+	}
+	&:has(main [role="tablist"] [role="tab"]:not([data-pinned-timeline])[aria-selected="true"]) main section {
+		opacity: 0;
+		visibility: hidden;
+	}
 }
