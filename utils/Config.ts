@@ -278,9 +278,19 @@ const feedDescriptions: Record<string, string> = {
 	"for-you": "Hides the algorithmic For You feed",
 	"who-to-follow": "Hides user follow suggestions",
 	"whats-new": "Hides the What's New panel",
+	"live": "Hides live content",
+	"following": "Hides the Following feed",
+	"search": "Hides content on the Search page",
+	"games": "Hides gaming sections",
+	"marketplace": "Hides the Marketplace feed",
+	"videos": "Hides the Videos/Watch section",
 	"popular-communities": "Hides popular community suggestions",
 	"news": "Hides the News page feed",
 	"related-posts": "Hides related posts in the sidebar",
+	"new-bestsellers": "Hides the New Bestsellers section",
+	"you-may-know": "Hides 'People you may know' suggestions",
+	"related-pins": "Hides related pins on pin pages",
+	"board": "Hides board idea suggestions",
 };
 
 function shortFormKeys(platform: string, description?: string): ConfigurationKey[] {
@@ -360,9 +370,26 @@ export const ConfigurationShape: Record<string, PlatformConfiguration> = {
 		booleanKey("sync:youtube-hide-shopping", "Hide Shopping", true, "Hides merch and shopping shelves under videos"),
 		booleanKey("sync:youtube-collapse-sidebar", "Collapse Sidebar", true, "Closes the left sidebar when the page loads"),
 	]),
+	"www.linkedin.com": platformConfig("linkedin", "LinkedIn", [
+		...feedKeys("linkedin"),
+		booleanKey("sync:linkedin-hide-premium-upsells", "Hide Premium Upsells", true, "Hides Premium subscription prompts throughout the site"),
+		booleanKey("sync:linkedin-hide-add-to-your-feed", "Hide Add to Your Feed", true, "Hides the 'Add to your feed' suggestions section"),
+		booleanKey("sync:linkedin-hide-games", "Hide Games", true, "Hides the puzzle games card beside the feed"),
+	]),
 	"www.reddit.com": platformConfig("reddit", "Reddit", feedKeys("reddit", ["explore", "related-posts", "popular-communities", "news"])),
+	"www.tiktok.com": platformConfig("tiktok", "TikTok", [
+		...shortFormKeys("tiktok", "Controls visibility of short video content"),
+		...feedKeys("tiktok", ["explore", "live", "following", "search"]),
+		booleanKey("sync:tiktok-hide-login-button", "Hide Log In Button", true, "Hides the Log in button in the header"),
+	]),
+	"www.facebook.com": platformConfig("facebook", "Facebook", [
+		...feedKeys("facebook", ["games", "marketplace", "videos"]),
+		...shortFormKeys("facebook", "Controls visibility of Reels"),
+		booleanKey("sync:facebook-hide-stories", "Hide Stories", true, "Hides Stories at the top of the home feed"),
+		booleanKey("sync:facebook-hide-meta-ai", "Hide Meta AI", true, "Hides the Meta AI link in the left menu"),
+	]),
 	"www.instagram.com": platformConfig("instagram", "Instagram", [
-		booleanKey("sync:instagram-hide-feed", "Hide Following Feed", false, "Hides posts from accounts you follow on the home page"),
+		booleanKey("sync:instagram-hide-feed", "Hide Following Feed", false, "Hides posts from accounts you follow on the home page. Stories stay"),
 		booleanKey("sync:instagram-hide-for-you-feed", "Hide For You Feed", true, "Hides the algorithmic For You tab on the home page"),
 		...feedKeys("instagram", ["explore", "more-from"]).slice(1),
 		booleanKey("sync:instagram-hide-explore-button", "Hide Explore Button", true, "Hides the Explore/magnifier button in the sidebar"),
@@ -376,6 +403,17 @@ export const ConfigurationShape: Record<string, PlatformConfiguration> = {
 		booleanKey("sync:youtube_music-hide-comments", "Hide Comments", true, "Hides the Comments tab on song pages"),
 		booleanKey("sync:youtube_music-hide-upsells", "Hide Upsells", true, "Hides the Premium button and the Sign in prompt in the sidebar"),
 		booleanKey("sync:youtube_music-collapse-sidebar", "Collapse Sidebar", true, "Closes the left sidebar when the page loads"),
+	]),
+	"www.pinterest.com": platformConfig("pinterest", "Pinterest", feedKeys("pinterest", ["explore", "search", "related-pins", "board"])),
+	"bsky.app": platformConfig("bsky", "Bluesky", [
+		...feedKeys("bsky", ["explore"]),
+		booleanKey("sync:bsky-hide-trending", "Hide Trending", true, "Hides trending topic links in the sidebar"),
+		booleanKey("sync:bsky-hide-suggested-accounts", "Hide Suggested Accounts", true, "Hides the 'Follow 10 people to get started' card in the sidebar"),
+	]),
+	"substack.com": platformConfig("substack", "Substack", [
+		...feedKeys("substack", ["explore", "up-next", "new-bestsellers", "you-may-know"]),
+		booleanKey("sync:substack-hide-related", "Hide Related", true, "Hides related posts on note pages"),
+		booleanKey("sync:substack-hide-recommended", "Hide Recommended", true, "Hides the 'Recommended for you' publications in the sidebar"),
 	]),
 	"www.twitter.com": platformConfig("twitter", "Twitter/X", [
 		booleanKey("sync:twitter-hide-feed", "Hide Following Feed", false, "Hides posts in the Following tab"),

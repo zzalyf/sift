@@ -1,0 +1,23 @@
+// reels
+:root:not([sift-paused="true"])[page-path*="/reel/"],
+:root:not([sift-paused="true"])[page-path*="/reels/"] {
+  &[facebook-shortform="hide"],
+  &[facebook-shortform="block"] {
+    /* previous / next card buttons: main's other child, beside the player */
+    [role="main"] > div:not(:has(video)) {
+      display: none;
+    }
+  }
+
+  &[facebook-shortform="block"] *[role="main"] {
+    display: none;
+  }
+}
+
+// Reels in the top bar and the left menu
+:root:not([sift-paused="true"])[facebook-shortform="hide"],
+:root:not([sift-paused="true"])[facebook-shortform="block"] {
+  li:has(a[href*="/reel/?s=tab"]) {
+    display: none;
+  }
+}

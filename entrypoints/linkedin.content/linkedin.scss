@@ -1,0 +1,54 @@
+/* Removes feed */
+
+:root:not([sift-paused="true"])[linkedin-hide-feed="true"] {
+  // !important: LinkedIn sets display: contents on each feed item inline
+  div[data-testid="mainFeed"] > :not(:nth-child(1)) {
+    display: none !important;
+  }
+  .feed-container {
+    display: none !important;
+  }
+}
+
+:root:not([sift-paused="true"])[linkedin-hide-premium-upsells="true"] {
+  /* premium upsells */
+  div:has(> *[data-view-name="premium-nav-upsell-text"]) {
+    display: none !important;
+  }
+
+  div:has(> *[data-view-name="premium-upsell-link"]) {
+    display: none !important;
+  }
+  div:has(> * > div[data-view-name="identity-module-upsell"]) {
+    display: none !important;
+  }
+
+  div:has(> [id*="premium"]) {
+    display: none !important;
+  }
+
+  .job-details-module:has([href*="premium/products"]) {
+    display: none !important;
+  }
+  [class*="premium"] {
+    display: none !important;
+  }
+
+  // "Get 11x more profile views with Premium" under the profile card. The card around it has
+  // no hook of its own, so hide every div holding that link and nothing else, card included.
+  div:has(a[href*="/premium/product"]):not(:has(a:not([href*="/premium/product"]))) {
+    display: none !important;
+  }
+}
+
+// LinkedIn's puzzle games card in the right column
+// (the same way: the empty card stayed behind when only the link's parent was hidden)
+:root:not([sift-paused="true"])[linkedin-hide-games="true"] div:has(a[href*="/games/"]):not(:has(a:not([href*="/games/"]))) {
+  display: none !important;
+}
+
+// hides the add to your feed section
+:root:not([sift-paused="true"])[linkedin-hide-add-to-your-feed="true"]
+  div:has(> * > [href*="/mynetwork/discover-hub/"]) {
+  display: none;
+}

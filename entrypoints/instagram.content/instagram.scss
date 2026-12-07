@@ -4,8 +4,13 @@ section:has(> main) {
 }
 
 :root:not([sift-paused="true"])[page-path="/"][instagram-hide-feed="true"] {
-  main:has([role="tablist"] > :last-child [role="tab"][aria-selected="true"]) article {
-    display: none;
+  // posts only: the Stories tray above them stays. The progressbar is the "loading more"
+  // spinner, left spinning at the top once the posts are gone.
+  main:has([role="tablist"] > :last-child [role="tab"][aria-selected="true"]) {
+    article,
+    [role="progressbar"] {
+      display: none;
+    }
   }
 }
 

@@ -1,5 +1,5 @@
 import { ConfigurationKey } from "../utils/Config";
-import { fieldControl, mutedText } from "./ui";
+import { fieldControl, mutedText, toggleSwitch } from "./ui";
 
 type Props = {
   config: ConfigurationKey;
@@ -18,9 +18,9 @@ function isBooleanOption(options: string[]): boolean {
 
 export const ConfigOption = (props: Props) => {
   return (
-    <div class="flex flex-row items-center gap-3 bg-surface rounded-xl px-3 py-2.5">
+    <div class="flex flex-row items-center gap-4 px-4 py-3">
       <label for={props.config.Key} class="flex-1 flex flex-col gap-0.5 cursor-pointer">
-        <span class="text-sm">{props.config.HumanName}</span>
+        <span class="text-sm font-medium">{props.config.HumanName}</span>
         <Show when={props.config.description}>
           <span class={mutedText}>{props.config.description}</span>
         </Show>
@@ -31,7 +31,7 @@ export const ConfigOption = (props: Props) => {
           id={props.config.Key}
           checked={props.value == "true"}
           onChange={(e) => props.onChange(String(e.target.checked))}
-          class="w-4.5 h-4.5 shrink-0 rounded-md border border-secondary accent-primary cursor-pointer"
+          class={toggleSwitch}
         />
       ) : (
         <select

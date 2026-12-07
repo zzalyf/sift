@@ -1,0 +1,34 @@
+// hides feed on home screen
+:root:not([sift-paused="true"])[bsky-hide-feed="true"] {
+  // Discover, Video and any other pinned custom feed; Following is a different page and stays.
+  // `main` was the whole app, sidebars included.
+  &[page-path="/"] [data-testid="customFeedPage-feed"] {
+    display: none;
+  }
+  a[href="/feeds"] {
+    display: none !important;
+  }
+}
+
+:root:not([sift-paused="true"])[bsky-hide-trending="true"] {
+  [href*="trending"] {
+    display: none;
+  }
+  // Trending box (sidebar and Explore): its topics link to the trending.bsky.app account's feeds
+  div:has(> div > a[href^="/profile/did:plc:qrz3lhbyuxbeilrc6nekdqm"]) {
+    display: none;
+  }
+}
+
+:root:not([sift-paused="true"])[bsky-hide-explore-feed="true"][page-path="/search/"]:not([page-params*="q="]) {
+  div:has([href*="profile"]):not(:has(nav, input)) {
+    display: none;
+  }
+}
+
+// "Follow 10 people to get started" card in the sidebar. Bluesky gives it nothing but the
+// button's translated label, so English and Portuguese are listed.
+:root:not([sift-paused="true"])[bsky-hide-suggested-accounts="true"]
+  div:has(> div > button[aria-label="Find people to follow"], > div > button[aria-label="Encontrar pessoas para seguir"]) {
+  display: none;
+}

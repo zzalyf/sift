@@ -1,0 +1,66 @@
+// has one issue does not fully hide the feed so you can still scroll in it but not see it
+// this is due to that fact that if it has display:none; it infinitely loads more content
+:root:not([sift-paused="true"])[substack-hide-related="true"][page-path*="/note/"] {
+	// the page itself is a "Notes feed" region too: without :not() the note and its replies went
+	div:has(> [class*="feedItem"][role="article"]):not([role="region"]) {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+:root:not([sift-paused="true"])[substack-hide-feed="true"][page-path="/"] {
+	// only the feed: #reader-nav-page-scroll also held the composer and the Subscriptions list
+	[role="region"][aria-label="Notes feed"] {
+		opacity: 0;
+		visibility: hidden;
+	}
+}
+
+:root:not([sift-paused="true"])[substack-hide-new-bestsellers-feed="true"] {
+	*:has([href*="leaderboard/bestseller"]):has(> * >[data-href="https://substack.com/leaderboard/bestseller/rising"])
+	{
+		display: none;
+	}
+
+	// hides the bestseller page
+	&[page-path*="bestseller"] {
+		// hides tabs
+		[role="tablist"] {
+			display: none;
+		}
+		// hides content
+		#reader-nav-page-scroll {
+			display: none;
+		}
+	}
+}
+
+:root:not([sift-paused="true"])[substack-hide-up-next-feed="true"]:not([page-path*="inbox"]) {
+	div:has([href*="post"]):has(> * > [href*="/inbox"]) {
+		display: none;
+	}
+}
+
+:root:not([sift-paused="true"])[substack-hide-explore-feed="true"][page-path*="/explore/"] {
+	// the old div:has([href*="note"]) matched the whole page, sidebars included
+	[role="region"][aria-label="Notes feed"] {
+		opacity: 0;
+		visibility: hidden;
+	}
+	div:has(> button[role="tab"]) {
+		display: none;
+	}
+}
+
+:root:not([sift-paused="true"])[substack-hide-you-may-know-feed="true"] {
+	[role="article"]:has([class*="peopleYouMayKnowContainer"]) {
+		display: none;
+	}
+}
+
+// "Recommended for you" publications in the sidebar
+:root:not([sift-paused="true"])[substack-hide-recommended="true"] {
+	*:has(> * > [data-href="https://substack.com/leaderboard/for-you"]) {
+		display: none;
+	}
+}

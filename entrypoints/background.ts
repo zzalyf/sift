@@ -15,6 +15,7 @@ const hostnameAliases: Record<string, string> = {
   "twitter.com": "www.twitter.com",
   "m.twitch.tv": "www.twitch.tv",
   "m.youtube.com": "www.youtube.com",
+  "pinterest.com": "www.pinterest.com",
   "old.reddit.com": "www.reddit.com",
 };
 
@@ -26,7 +27,9 @@ function configFor(url: string | undefined): PlatformConfiguration | undefined {
   if (!url) return undefined;
   try {
     const hostname = new URL(url).hostname;
-    return ConfigurationShape[hostnameAliases[hostname] ?? hostname];
+    // Pinterest redirects to a per-country host (pt.pinterest.com, br.pinterest.com, …).
+    const key = hostname.endsWith(".pinterest.com") ? "www.pinterest.com" : hostname;
+    return ConfigurationShape[hostnameAliases[key] ?? key];
   } catch {
     return undefined;
   }

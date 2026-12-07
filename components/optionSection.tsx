@@ -2,7 +2,7 @@ import { ConfigOption } from "./option";
 import ConfirmationDialog from "./confiromationDialog";
 import { showToast } from "./Toast";
 import { LimitMinutes, LimitKey, UsageKey } from "@/utils/Config";
-import { ghostButton, groupHeading, mutedText } from "./ui";
+import { featureHeading, ghostButton, groupHeading, mutedText, optionGroup } from "./ui";
 
 type Props = {
   key: string;
@@ -52,7 +52,7 @@ export const ConfigSection = (props: Props) => {
   }
 
   return (
-    <section data-key={props.key} class="break-inside-avoid p-3 sm:p-4 flex flex-col gap-3">
+    <section data-key={props.key} class="break-inside-avoid p-4 sm:p-10 flex flex-col gap-6">
       <div class="flex justify-between items-center gap-2">
         <button
           class="flex items-center gap-2 flex-1 text-left cursor-pointer"
@@ -67,14 +67,14 @@ export const ConfigSection = (props: Props) => {
               height="12"
               viewBox="0 0 24 24"
               fill="currentColor"
-              class="text-secondary shrink-0 transition-transform"
+              class="text-ink-subtle shrink-0 transition-transform"
               classList={{ "-rotate-90": collapsed() }}
               aria-hidden="true"
             >
               <path d="M6 9l6 6 6-6z" />
             </svg>
           </Show>
-          <h2 class="text-xl font-bold">{props.config.HumanName}</h2>
+          <h2 class={featureHeading}>{props.config.HumanName}</h2>
         </button>
         <Show
           when={!isDefault()}
@@ -89,18 +89,22 @@ export const ConfigSection = (props: Props) => {
       <Show when={!props.collapsible || !collapsed()}>
         <div class="flex flex-col gap-2">
           <h3 class={groupHeading}>Site</h3>
-          <For each={siteValues() ?? []}>
-            {(option) => (
-              <ConfigOption
-                {...option}
-                onChange={(newValue) => {
-                  storage.setItem(option.config.Key, newValue);
-                  siteResource.refetch();
-                  showToast(`${option.config.HumanName}: ${newValue}`);
-                }}
-              />
-            )}
-          </For>
+          <div class={optionGroup}>
+            {/* Index, not For: a refetch returns new objects, and For would rebuild every row
+                — the list collapsed for a moment and threw the scroll back to the top. */}
+            <Index each={siteValues() ?? []}>
+              {(option) => (
+                <ConfigOption
+                  {...option()}
+                  onChange={(newValue) => {
+                    storage.setItem(option().config.Key, newValue);
+                    siteResource.refetch();
+                    showToast(`${option().config.HumanName}: ${newValue}`);
+                  }}
+                />
+              )}
+            </Index>
+          </div>
           <Show when={usage()}>
             <p class={`${mutedText} px-1`}>{usage()}</p>
           </Show>
@@ -108,22 +112,24 @@ export const ConfigSection = (props: Props) => {
 
         <div class="flex flex-col gap-2">
           <h3 class={groupHeading}>Filtering</h3>
-          <For
-            each={(values() ?? []).toSorted((a, b) =>
-              a.config.HumanName.localeCompare(b.config.HumanName)
-            )}
-          >
-            {(option) => (
-              <ConfigOption
-                {...option}
-                onChange={(newValue) => {
-                  storage.setItem(option.config.Key, newValue);
-                  resource.refetch();
-                  showToast(`${option.config.HumanName}: ${newValue}`);
-                }}
-              />
-            )}
-          </For>
+          <div class={optionGroup}>
+            <Index
+              each={(values() ?? []).toSorted((a, b) =>
+                a.config.HumanName.localeCompare(b.config.HumanName)
+              )}
+            >
+              {(option) => (
+                <ConfigOption
+                  {...option()}
+                  onChange={(newValue) => {
+                    storage.setItem(option().config.Key, newValue);
+                    resource.refetch();
+                    showToast(`${option().config.HumanName}: ${newValue}`);
+                  }}
+                />
+              )}
+            </Index>
+          </div>
         </div>
       </Show>
 

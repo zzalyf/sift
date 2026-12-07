@@ -17,10 +17,10 @@ export default function ConfirmationDialog(props: ConfirmationDialogProps) {
         if (typeof props.ref === "function") props.ref(el);
         else if (props.ref) (props as any).ref = el;
       }}
-      class="m-auto bg-surface text-text p-5 rounded-2xl backdrop:bg-black backdrop:opacity-50"
+      class="m-auto max-w-sm bg-surface text-ink border border-hairline p-8 rounded-lg backdrop:bg-black/60"
     >
-      <p class="text-sm">{props.message}</p>
-      <div class="flex flex-row gap-3 justify-end mt-4">
+      <p class="text-base leading-[26px] text-ink-soft">{props.message}</p>
+      <div class="flex flex-row gap-3 justify-end mt-6">
         <button class={ghostButton} onClick={() => dialogRef.close()}>
           Cancel
         </button>

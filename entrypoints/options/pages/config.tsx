@@ -2,7 +2,7 @@ import { ConfigSection } from "@/components/optionSection";
 import { ConfigurationShape } from "@/utils/Config";
 import { showToast } from "@/components/Toast";
 import MotivationalQuote from "@/components/MotivationalQuote";
-import { fieldControl, ghostButton, mutedText } from "@/components/ui";
+import { featureHeading, fieldControl, ghostButton, mutedText } from "@/components/ui";
 
 export default function ConfigPage() {
   const [query, setQuery] = createSignal("");
@@ -49,10 +49,10 @@ export default function ConfigPage() {
   }
 
   return (
-    <main class="bg-background min-h-svh text-text">
-      <header class="sticky top-0 z-10 bg-background border-b border-surface px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <main class="bg-canvas min-h-svh text-ink">
+      <header class="sticky top-0 z-10 bg-canvas border-b border-hairline px-4 sm:px-6 py-5 flex flex-wrap items-center gap-x-3 gap-y-3">
         <img src="/icon.svg" class="w-10 h-10" aria-hidden="true" />
-        <span class="text-2xl font-bold text-primary">Sift</span>
+        <span class={featureHeading}>Sift</span>
         <span class={mutedText} title="Installed version">v{import.meta.env.VITE_APP_VERSION}</span>
         <MotivationalQuote class="hidden lg:block flex-1 text-center px-4" />
         <div class="flex items-center gap-2 ml-auto lg:ml-0">
@@ -87,10 +87,10 @@ export default function ConfigPage() {
           placeholder="Search sites..."
           value={query()}
           onInput={(e) => setQuery(e.currentTarget.value)}
-          class={`${fieldControl} w-full lg:w-48 cursor-text placeholder-secondary`}
+          class={`${fieldControl} w-full lg:w-48 cursor-text placeholder-ink-subtle`}
         />
       </header>
-      <div class="max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-3 sm:gap-4">
+      <div class="max-w-2xl mx-auto sm:border-x border-hairline flex flex-col divide-y divide-hairline min-h-[calc(100svh-81px)]">
         <For each={filteredKeys()}>
           {(key) => <ConfigSection key={key} config={ConfigurationShape[key]} collapsible />}
         </For>

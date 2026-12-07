@@ -6,6 +6,7 @@ export default function DevPopup() {
     let hostname = new URL(tab.url ?? "").hostname;
     if (hostname === "m.youtube.com") hostname = "www.youtube.com";
     else if (hostname === "x.com") hostname = "www.twitter.com";
+    else if (hostname.includes("pinterest")) hostname = "www.pinterest.com";
     return hostname ?? "";
   });
 
@@ -14,7 +15,7 @@ export default function DevPopup() {
       <Show when={tab() !== undefined}>
         <ConfigSection key={tab()!} config={ConfigurationShape[tab()!]} />
       </Show>
-      <p class="text-primary">v{import.meta.env.VITE_APP_VERSION}</p>
+      <p class="text-ink-subtle">v{import.meta.env.VITE_APP_VERSION}</p>
     </div>
   );
 }

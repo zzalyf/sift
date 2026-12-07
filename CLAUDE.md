@@ -27,7 +27,7 @@ attribute, stripping the `sync:` prefix. SCSS then gates on that attribute:
 :root:not([sift-paused="true"])[youtube-hide-explore="true"] { ... }
 ```
 
-Supporting attributes: `AddPath()` → `page-path`,
+Supporting attributes: `AddPath()` → `page-path`, `AddParams()` → `page-params`,
 `sift-paused` → set whenever Sift is off on the site, `sift-ready` → set once Config() has
 read storage.
 
@@ -53,7 +53,10 @@ reach (`data-sift-hide` in twitch.content), scroll blocking. When you do, still 
   older ones 2 spaces. Match the file you're in, not the repo.
 - **utils/Config.ts ordering matters.** The helpers must stay declared above `ConfigurationShape`
   or the bundled background script hits a TDZ error. Don't reorder.
-- **Colors** come from the `@theme` tokens in assets/tailwind.css (Catppuccin). Use the tokens.
+- **Colors and type** follow DESIGN.md, dark palette only. They live as `@theme` tokens in
+  assets/tailwind.css (`canvas`, `surface`, `hairline`, `ink-*`); use the tokens. Violet is a
+  texture (`glow-ring`, the `switch` track), never a flat fill. Fonts are bundled from
+  `@fontsource-variable/*`, latin files only.
 
 ## UI
 Popup and options page share `components/ui.ts` — button, heading, field and muted-text class

@@ -40,9 +40,11 @@ const CSS = `
 	position: fixed;
 	inset: 0;
 	z-index: 2147483647;
-	background: #1e1e2e;
-	color: #cdd6f4;
-	font-family: system-ui, sans-serif;
+	/* DESIGN.md dark palette. The bundled fonts are not web-accessible, so on a site this
+	   falls back to the system face unless Inter is installed. */
+	background: #16171d;
+	color: #ffffff;
+	font-family: "Inter", system-ui, sans-serif;
 	font-size: 16px;
 	line-height: 1.4;
 	display: flex;
@@ -53,21 +55,27 @@ const CSS = `
 	text-align: center;
 	padding: 32px;
 }
-#sift-block h1 { font-size: 32px; font-weight: 700; color: #cba6f7; margin: 0; letter-spacing: -0.01em; }
-#sift-block p { font-size: 17px; color: #cdd6f4; margin: 0; }
-#sift-block .sift-quote { font-size: 14px; font-style: italic; color: #585b70; margin-top: 4px; }
+#sift-block h1 {
+	font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+	font-size: 40px; font-weight: 500; line-height: 53px; letter-spacing: -1px;
+	color: #ffffff; margin: 0;
+}
+#sift-block p { font-size: 18px; line-height: 28px; color: #b9b9bb; margin: 0; }
+#sift-block .sift-quote { font-size: 14px; font-style: italic; color: #867e8e; margin-top: 4px; }
 #sift-block button {
 	margin-top: 12px;
 	font-family: inherit;
-	font-size: 15px;
-	color: #cdd6f4;
-	background: #313244;
-	border: 1px solid #585b70;
-	border-radius: 12px;
-	padding: 10px 20px;
+	font-size: 16px;
+	font-weight: 500;
+	color: #ffffff;
+	background: #16171d;
+	border: 1px solid #3b3440;
+	border-radius: 8px;
+	height: 38px;
+	padding: 0 16px;
 	cursor: pointer;
 }
-#sift-block button:hover { border-color: #cba6f7; color: #cba6f7; }
+#sift-block button:hover { background: #14121a; }
 `;
 
 export type BlockScreen = {

@@ -1,0 +1,67 @@
+@use "./reels.scss";
+
+/* Home page */
+:root:not([sift-paused="true"])[page-path="/"] {
+  &[facebook-hide-feed="true"] *[role="main"] {
+    display: none;
+  }
+}
+
+/* Video page */
+:root:not([sift-paused="true"])[page-path*="/watch/live/"],
+:root:not([sift-paused="true"])[page-path*="/watch/topic/"],
+:root:not([sift-paused="true"])[page-path="/watch/"] {
+  &[facebook-hide-videos-feed="true"] *[role="main"] {
+    display: none;
+  }
+}
+
+:root:not([sift-paused="true"])[facebook-hide-videos-feed="true"] li:has(a[href*="/watch/"]) {
+  display: none;
+}
+
+/* Gaming */
+:root:not([sift-paused="true"])[facebook-hide-games-feed="true"] {
+  // the item only: the <ul> is the whole top navigation bar
+  li:has(a[href*="/gaming/"]) {
+    display: none;
+  }
+}
+
+// on the gaming page, hide the feed
+:root:not([sift-paused="true"])[facebook-hide-games-feed="true"][page-path*="/gaming/"] {
+  [role="main"],
+  [role="navigation"]:has(a[href*="/gaming/following/"]) {
+    display: none;
+  }
+}
+
+/* marketplace */
+// Marketplace in the top bar and the left menu; not on Marketplace itself, where every
+// category link in its own sidebar would match
+:root:not([sift-paused="true"])[facebook-hide-marketplace-feed="true"]:not([page-path^="/marketplace/"]) li:has(a[href*="/marketplace/"]) {
+  display: none;
+}
+
+:root:not([sift-paused="true"])[facebook-hide-marketplace-feed="true"][page-path="/marketplace/"] {
+  *[role="main"] {
+    display: none;
+  }
+
+  /* removes the feed at the bottom of a marketplace post */
+  /* the div with the text area is the div that holds the current item */
+  div:has(textarea)
+    ~ div:has(*[attributionsrc], a[href*="/marketplace/item/"]) {
+    display: none;
+  }
+}
+
+/* Stories: the feed unit holding "Create story" and the stories tray */
+:root:not([sift-paused="true"])[facebook-hide-stories="true"] [role="main"] div[data-virtualized]:has(a[href^="/stories/"]) {
+  display: none;
+}
+
+/* Meta AI: the link goes out through l.facebook.com to meta.ai */
+:root:not([sift-paused="true"])[facebook-hide-meta-ai="true"] li:has(a[href*="meta.ai"]) {
+  display: none;
+}
